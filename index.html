@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping list example</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>My shopping list</h1>
+
+    <form>
+      <label for="item">Enter a new item:</label>
+      <input type="text" name="item" id="item" />
+      <button class="add-item-btn">Add item</button>
+    </form>
+
+    <div class="container">
+      <ul></ul>
+    </div>
+    <script>
+      const input = document.querySelector("#item"),
+        btn = document.querySelector(".add-item-btn"),
+        ul = document.querySelector("ul");
+
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const li = document.createElement("li"),
+          span = document.createElement("span"),
+          deleteButton = document.createElement("button");
+        deleteButton.setAttribute("class", "delete-btn");
+        deleteButton.textContent = "Delete";
+        span.textContent = input.value;
+        input.value = "";
+        ul.append(li);
+        li.append(span, deleteButton);
+
+        deleteButton.addEventListener("click", () => {
+          li.remove();
+        });
+        input.focus();
+      });
+    </script>
+  </body>
+</html>
